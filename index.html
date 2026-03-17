@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carma Construction Group | Maryland's Storm Damage & Remodeling Experts</title>
+  <meta name="description" content="Family-owned since 2008. Maryland's premier storm damage restoration and remodeling contractor. Serving Charles, PG, St. Mary's, Calvert & Anne Arundel counties. BBB A+ rated. MHIC #151784." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* =========================================
+       DESIGN TOKENS
+    ========================================= */
+    :root {
+      --green-dark:   #1b3a2d;
+      --green-mid:    #234a39;
+      --green-light:  #2e6047;
+      --green-muted:  #3d7a5b;
+      --gold:         #c9a84c;
+      --gold-light:   #e8c96a;
+      --gold-pale:    #f5e9c0;
+      --cream:        #faf8f3;
+      --off-white:    #f2efe8;
+      --text-dark:    #1a1a1a;
+      --text-mid:     #3d3d3d;
+      --text-light:   #6b6b6b;
+      --white:        #ffffff;
+      --shadow-sm:    0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md:    0 6px 24px rgba(0,0,0,0.12);
+      --shadow-lg:    0 16px 48px rgba(0,0,0,0.18);
+      --radius:       8px;
+      --radius-lg:    16px;
+      --transition:   0.3s ease;
+    }
+
+    /* =========================================
+       TYPOGRAPHY
+    ========================================= */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 600; }
+    h4 { font-size: 1.1rem; font-weight: 600; }
+    p { color: var(--text-mid); }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .section-title { color: var(--green-dark); }
+    .section-title--light { color: var(--white); }
+
+    /* =========================================
+       LAYOUT
+    ========================================= */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    section { position: relative; }
+    .section-pad { padding: 6rem 0; }
+    .section-pad--sm { padding: 4rem 0; }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--green-dark);
+      border-color: var(--gold);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+    }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--white);
+    }
+    .btn-green {
+      background: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+    .btn-green:hover {
+      background: var(--green-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(27,58,45,0.4);
+    }
+
+    /* =========================================
+       NAV
+    ========================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: var(--green-dark);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      padding: 0.65rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo-tag {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { margin-left: 1rem; }
+
+    /* Mobile nav */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--green-dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: var(--white);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* =========================================
+       HERO
+    ========================================= */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(
+          160deg,
+          rgba(13,32,22,0.92) 0%,
+          rgba(27,58,45,0.85) 40%,
+          rgba(46,96,71,0.78) 100%
+        ),
+        url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+    }
+    .hero-inner {
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    #hero h1 {
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    #hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================
+       STORM DAMAGE BANNER
+    ========================================= */
+    #storm-banner {
+      background: linear-gradient(90deg, #8b0000 0%, #a31515 50%, #8b0000 100%);
+      padding: 1.25rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #storm-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.03) 10px,
+        rgba(255,255,255,0.03) 20px
+      );
+    }
+    .storm-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      text-align: center;
+      position: relative;
+    }
+    .storm-icon { font-size: 1.6rem; }
+    .storm-text strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      display: block;
+    }
+    .storm-text span {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .storm-cta {
+      background: var(--white);
+      color: #8b0000;
+      padding: 0.6rem 1.4rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .storm-cta:hover {
+      background: var(--gold-pale);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       TRUST BAR
+    ========================================= */
+    #trust-bar {
+      background: var(--off-white);
+      border-bottom: 1px solid rgba(27,58,45,0.08);
+      padding: 1.25rem 0;
+    }
+    .trust-items {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .trust-icon { font-size: 1.1rem; }
+    .trust-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .trust-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(27,58,45,0.2);
+    }
+
+    /* =========================================
+       SERVICES
+    ========================================= */
+    #services { background: var(--cream); }
+    .services-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+    }
+    .services-header p {
+      font-size: 1.05rem;
+      margin-top: 0.75rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid rgba(27,58,45,0.08);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-light), var(--gold));
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(27,58,45,0.15);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card.featured {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      grid-column: span 2;
+    }
+    .service-card.featured::before {
+      opacity: 1;
+      height: 4px;
+    }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--gold-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon { background: var(--gold); }
+    .service-card.featured .service-icon {
+      background: rgba(201,168,76,0.2);
+    }
+    .service-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    .service-card.featured h3 { color: var(--white); }
+    .service-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .service-card.featured p { color: rgba(255,255,255,0.78); }
+    .service-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .featured-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .featured-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+    .featured-list li::before {
+      content: '→';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    /* =========================================
+       ABOUT
+    ========================================= */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-block { position: relative; }
+    .about-img-main {
+      width: 100%;
+      height: 520px;
+      background:
+        linear-gradient(135deg, rgba(27,58,45,0.7), rgba(13,32,22,0.8)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80') center/cover no-repeat;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+    }
+    .about-img-caption {
+      color: var(--white);
+    }
+    .about-img-caption strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      display: block;
+    }
+    .about-img-caption span {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .about-badge {
+      position: absolute;
+      top: -1.5rem;
+      right: -1.5rem;
+      width: 120px;
+      height: 120px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .about-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-dark);
+    }
+    .about-content {}
+    .about-content p {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    .about-content p:last-of-type { margin-bottom: 0; }
+    .founders-row {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .founder-card {
+      flex: 1;
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border-left: 3px solid var(--gold);
+    }
+    .founder-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .founder-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .founder-bio {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    .about-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .about-value {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .about-value-icon { color: var(--gold); }
+
+    /* =========================================
+       PORTFOLIO
+    ========================================= */
+    #portfolio { background: var(--green-dark); }
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .portfolio-header p {
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0.75rem auto 0;
+      font-size: 1.05rem;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+    .portfolio-item {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .portfolio-item:first-child {
+      grid-row: span 2;
+    }
+    .portfolio-thumb {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .portfolio-item:first-child .portfolio-thumb { min-height: 460px; }
+    .portfolio-item:hover .portfolio-thumb { transform: scale(1.04); }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,32,22,0.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-item:first-child .portfolio-overlay { opacity: 1; }
+    .portfolio-caption h4 {
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+    }
+    .portfolio-caption span {
+      color: var(--gold-light);
+      font-size: 0.8rem;
+    }
+    .portfolio-label {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    /* FALLBACK PHOTO BLOCKS (if images don't load) */
+    .portfolio-bg {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .portfolio-item:first-child .portfolio-bg { min-height: 460px; }
+    .p-roofing    { background: linear-gradient(135deg, #2c5f42, #1a3828); }
+    .p-siding     { background: linear-gradient(135deg, #3d4f38, #1e2a1a); }
+    .p-kitchen    { background: linear-gradient(135deg, #4a3c2a, #2a2018); }
+    .p-deck       { background: linear-gradient(135deg, #38452e, #1f2a18); }
+    .p-storm      { background: linear-gradient(135deg, #2a3848, #141e28); }
+
+    .portfolio-cta-row {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .portfolio-cta-row p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    /* =========================================
+       WHY US
+    ========================================= */
+    #why-us { background: var(--cream); }
+    .why-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 4rem;
+    }
+    .why-header p { font-size: 1.05rem; margin-top: 0.75rem; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(27,58,45,0.08);
+      transition: var(--transition);
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .why-card h3 {
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .why-card p { font-size: 0.9rem; line-height: 1.7; }
+    .why-guarantee {
+      margin-top: 4rem;
+      background: var(--green-dark);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .why-guarantee-icon {
+      font-size: 5rem;
+      line-height: 1;
+    }
+    .why-guarantee h3 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .why-guarantee p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    .why-guarantee strong { color: var(--white); }
+
+    /* =========================================
+       REVIEWS
+    ========================================= */
+    #reviews { background: var(--white); }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .reviews-header p { font-size: 1.05rem; margin-top: 0.75rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .bbb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #003d7a;
+      color: var(--white);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+    .bbb-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: var(--white);
+      color: #003d7a;
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bbb-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+    .bbb-info span {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      position: relative;
+      border: 1px solid rgba(27,58,45,0.06);
+    }
+    .review-card.featured-review {
+      background: var(--green-dark);
+      grid-column: 1 / -1;
+    }
+    .review-stars {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text-mid);
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+    .review-card.featured-review .review-text {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.05rem;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--green-dark);
+    }
+    .review-card.featured-review .review-name { color: var(--white); }
+    .review-platform {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+    .review-card.featured-review .review-platform { color: var(--gold-light); }
+    .review-quote-mark {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      font-weight: 900;
+    }
+    .million-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    /* =========================================
+       SERVICE AREA
+    ========================================= */
+    #service-area { background: var(--green-dark); }
+    .area-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .area-content .section-title--light { margin-bottom: 1rem; }
+    .area-content > p {
+      color: rgba(255,255,255,0.78);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .counties-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .county-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+    }
+    .county-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .offices-block {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-top: 1.5rem;
+    }
+    .offices-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .office-row {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .office {
+      flex: 1;
+    }
+    .office-name {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+    .office-addr {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .office-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+    .area-map-block {
+      position: relative;
+    }
+    .area-map {
+      background:
+        linear-gradient(145deg, rgba(27,58,45,0.8), rgba(46,96,71,0.6)),
+        url('https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=900&q=80') center/cover no-repeat;
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .map-pin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .map-pin {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .map-pin-county {
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+    .map-pin-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .map-note {
+      background: var(--gold);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* =========================================
+       CONTACT
+    ========================================= */
+    #contact { background: var(--cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info {}
+    .contact-info h2 { color: var(--green-dark); margin-bottom: 1rem; }
+    .contact-info > p {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .contact-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: var(--green-dark);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .contact-item-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-value {
+      font-weight: 600;
+      color: var(--green-dark);
+      font-size: 0.95rem;
+    }
+    .contact-item-value a { color: var(--green-dark); transition: color var(--transition); }
+    .contact-item-value a:hover { color: var(--gold); }
+    .contact-item-sub {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.15rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(27,58,45,0.08);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+    .form-sub {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid rgba(27,58,45,0.15);
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(46,96,71,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; padding: 1rem; font-size: 1rem; }
+    .form-disclaimer {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+    #form-success .btn {
+      display: inline-flex;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background: #0d2016;
+      color: rgba(255,255,255,0.7);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand {}
+    .footer-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      max-width: 300px;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+    .footer-badge {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-col h5 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 2rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom a {
+      color: rgba(255,255,255,0.5);
+      transition: color var(--transition);
+    }
+    .footer-bottom a:hover { color: var(--gold); }
+    .site-credit {
+      color: var(--gold);
+      opacity: 0.7;
+    }
+    .site-credit a { color: inherit; }
+    .site-credit a:hover { opacity: 1; color: var(--gold-light); }
+
+    /* =========================================
+       SCROLL TO TOP
+    ========================================= */
+    #scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      color: var(--green-dark);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      z-index: 500;
+    }
+    #scroll-top.visible { display: flex; }
+    #scroll-top:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .portfolio-item:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .portfolio-item:first-child .portfolio-thumb { min-height: 300px; }
+      .portfolio-item:first-child .portfolio-bg { min-height: 300px; }
+      .service-card.featured { grid-column: auto; }
+      .featured-inner { grid-template-columns: 1fr; gap: 1rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-badge { top: -1rem; right: -0.5rem; width: 100px; height: 100px; }
+      .about-badge-num { font-size: 1.6rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .review-card.featured-review { grid-column: 1 / -1; }
+      .area-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .section-pad { padding: 4rem 0; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card.featured { grid-column: auto; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-guarantee { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-item:first-child .portfolio-thumb { min-height: 280px; }
+      .portfolio-item:first-child .portfolio-bg { min-height: 280px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .trust-items { gap: 1rem; }
+      .trust-divider { display: none; }
+      .counties-list { grid-template-columns: 1fr; }
+      .founders-row { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .office-row { flex-direction: column; gap: 1rem; }
+      .office-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-name">Carma Construction</span>
+        <span class="nav-logo-tag">Group, LLC &bull; Est. 2008</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#service-area">Service Area</a></li>
+      </ul>
+      <a href="tel:+13018612607" class="btn btn-gold nav-cta">📞 (301) 861-2607</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <button class="mobile-close" id="mobile-close" aria-label="Close menu">&times;</button>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#portfolio" class="mobile-link">Portfolio</a>
+    <a href="#why-us" class="mobile-link">Why Us</a>
+    <a href="#reviews" class="mobile-link">Reviews</a>
+    <a href="#service-area" class="mobile-link">Service Area</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="tel:+13018612607" class="btn btn-gold" style="margin-top:1rem;">📞 (301) 861-2607</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Maryland's Premier Restoration & Remodeling Contractor</span>
+        </div>
+        <h1>When Storms Hit,<br /><em>We Show Up.</em></h1>
+        <p class="hero-sub">
+          Family-owned since 2008. Carma Construction Group has been protecting and transforming Maryland homes for 17 years — from storm damage restoration and insurance claims to full custom renovations.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Get a Free Estimate</a>
+          <a href="tel:+13018612607" class="btn btn-outline-white">📞 (301) 861-2607</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">17</div>
+            <div class="hero-stat-label">Years in Business</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">A+</div>
+            <div class="hero-stat-label">BBB Rated</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">$1M+</div>
+            <div class="hero-stat-label">Projects Completed</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">5</div>
+            <div class="hero-stat-label">Maryland Counties</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STORM DAMAGE BANNER ===== -->
+  <div id="storm-banner">
+    <div class="container storm-inner">
+      <span class="storm-icon">⚡</span>
+      <div class="storm-text">
+        <strong>Storm or Hail Damage to Your Property?</strong>
+        <span>We work directly with your insurance company — you focus on your family, we handle the claim.</span>
+      </div>
+      <a href="#contact" class="storm-cta">Get Emergency Help →</a>
+    </div>
+  </div>
+
+  <!-- ===== TRUST BAR ===== -->
+  <div id="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item">
+          <span class="trust-icon">🏆</span>
+          <span class="trust-text">BBB A+ Accredited</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">📋</span>
+          <span class="trust-text">MHIC #151784</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">🏠</span>
+          <span class="trust-text">Family-Owned Since 2008</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">📍</span>
+          <span class="trust-text">2 Maryland Offices</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">🛡️</span>
+          <span class="trust-text">Fully Licensed & Insured</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="section-pad">
+    <div class="container">
+      <div class="services-header">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">Full-Service Contractor.<br />One Team. One Standard.</h2>
+        <p>From emergency storm repairs to dream kitchen renovations, Carma handles the full scope — inside and out.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- FEATURED: Storm Damage -->
+        <div class="service-card featured">
+          <div class="featured-inner">
+            <div>
+              <span class="service-tag">⚡ Key Differentiator</span>
+              <div class="service-icon">🌩️</div>
+              <h3 style="color: var(--white); font-size: 1.6rem; margin-bottom: 0.75rem;">Storm Damage Restoration & Insurance Claims</h3>
+              <p style="color: rgba(255,255,255,0.78); font-size: 0.95rem; line-height: 1.7;">
+                Most contractors fix damage. We do something different: we guide you through the entire insurance claim process, fighting to make sure you get everything you're entitled to. You shouldn't have to navigate the insurance system alone while dealing with a damaged home.
+              </p>
+            </div>
+            <div>
+              <ul class="featured-list">
+                <li>Emergency tarping &amp; board-up to stop further damage</li>
+                <li>Full property damage assessment and documentation</li>
+                <li>Direct coordination with your insurance adjuster</li>
+                <li>Roofing, siding, gutter, and window replacement</li>
+                <li>Interior water damage repair</li>
+                <li>We don't close the claim until you're satisfied</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Roofing -->
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Roofing</h3>
+          <p>Complete roof replacements and repairs using quality materials built for Maryland's storm season. We don't cut corners — your roof is the first line of defense.</p>
+        </div>
+
+        <!-- Siding -->
+        <div class="service-card">
+          <div class="service-icon">🏗️</div>
+          <h3>Siding</h3>
+          <p>Upgrade your home's exterior with durable, beautiful siding that stands up to Southern Maryland weather and boosts curb appeal.</p>
+        </div>
+
+        <!-- Gutters -->
+        <div class="service-card">
+          <div class="service-icon">🌧️</div>
+          <h3>Gutters</h3>
+          <p>Seamless gutter installation and replacement that channels water away from your foundation. Often overlooked — never by us.</p>
+        </div>
+
+        <!-- Windows & Doors -->
+        <div class="service-card">
+          <div class="service-icon">🪟</div>
+          <h3>Windows & Doors</h3>
+          <p>Vinyl, wood, French, storm, and replacement windows. Exterior door installation that improves energy efficiency and security.</p>
+        </div>
+
+        <!-- Decks -->
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <h3>Decks & Outdoor Living</h3>
+          <p>Custom decks, patios, and outdoor kitchens designed for Maryland living. We build outdoor spaces that become your family's favorite room.</p>
+        </div>
+
+        <!-- Kitchens -->
+        <div class="service-card">
+          <div class="service-icon">🍳</div>
+          <h3>Custom Kitchens & Baths</h3>
+          <p>Full kitchen and bathroom remodels from concept to completion. Custom cabinetry, tile, flooring, fixtures — we handle every detail.</p>
+        </div>
+
+        <!-- Basement -->
+        <div class="service-card">
+          <div class="service-icon">🔩</div>
+          <h3>Basement Finishing</h3>
+          <p>Transform unused basement space into livable square footage. Home theaters, offices, in-law suites — built to code and built to last.</p>
+        </div>
+
+        <!-- Flooring + Painting -->
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Flooring & Painting</h3>
+          <p>Hardwood, LVP, tile, and carpet installation. Interior and exterior painting by skilled crews who treat your home like their own.</p>
+        </div>
+
+        <!-- Home Additions -->
+        <div class="service-card">
+          <div class="service-icon">🏡</div>
+          <h3>Home Additions</h3>
+          <p>Need more space? We design and build additions that feel like they were always part of your home — not an afterthought.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-image-block">
+          <div class="about-img-main">
+            <div class="about-img-caption">
+              <strong>Helen &amp; Nicholas Grant</strong>
+              <span>Owner &amp; Vice President — Waldorf, Maryland</span>
+            </div>
+          </div>
+          <div class="about-badge">
+            <span class="about-badge-num">17</span>
+            <span class="about-badge-text">Years Serving MD</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">Built by a Family.<br />For Maryland Families.</h2>
+
+          <p>
+            On May 9, 2008, Helen Grant founded Carma Construction Group in Waldorf, Maryland — not as a corporation, but as a promise. A promise that Maryland homeowners deserved a contractor they could actually trust: someone who'd show up, do the work right, and still be around if anything went wrong.
+          </p>
+          <p>
+            That foundation holds today. Seventeen years later, Helen still leads the company as owner and principal, and Nicholas Grant — Vice President and family partner — keeps operations running across both Maryland offices. This isn't a franchise. There's no corporate headquarters calling the shots. When you hire Carma, you're hiring the Grants.
+          </p>
+          <p>
+            Over the years, that reputation has grown from neighborhood referrals to a licensed, BBB A+ accredited operation serving all of Southern Maryland. In 2024, they completed a $1,000,000 condo exterior restoration — proof that family-sized values can handle commercial-scale work.
+          </p>
+
+          <div class="founders-row">
+            <div class="founder-card">
+              <div class="founder-title">Owner &amp; Principal</div>
+              <div class="founder-name">Helen Grant</div>
+              <p class="founder-bio">Founded Carma in 2008 with a commitment to quality and community. Helen oversees client relationships and sets the tone for every project — "first time right, every time."</p>
+            </div>
+            <div class="founder-card">
+              <div class="founder-title">Vice President</div>
+              <div class="founder-name">Nicholas Grant</div>
+              <p class="founder-bio">Manages day-to-day operations and project execution across both offices. Nicholas is the reason projects finish on time and clients actually get that weekly check-in call.</p>
+            </div>
+          </div>
+
+          <div class="about-values">
+            <span class="about-value"><span class="about-value-icon">✓</span> Licensed MHIC #151784</span>
+            <span class="about-value"><span class="about-value-icon">✓</span> BBB A+ Since June 2023</span>
+            <span class="about-value"><span class="about-value-icon">✓</span> Fully Insured</span>
+            <span class="about-value"><span class="about-value-icon">✓</span> Two MD Offices</span>
+            <span class="about-value"><span class="about-value-icon">✓</span> Est. May 2008</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section id="portfolio" class="section-pad">
+    <div class="container">
+      <div class="portfolio-header">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title--light">Projects That Speak<br />For Themselves</h2>
+        <p>From storm-battered roofs to full-home transformations — every project gets the same standard: done right, the first time.</p>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <!-- Featured Project -->
+        <div class="portfolio-item">
+          <span class="portfolio-label">Featured 2024</span>
+          <div class="portfolio-bg p-roofing" style="min-height: 460px;">
+            <div class="portfolio-caption">
+              <h4>$1,000,000 Condo Building Exterior Restoration</h4>
+              <span>Clinton, MD — Multi-Unit Residential Complex</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-bg p-siding" style="min-height: 220px;">
+            <div class="portfolio-caption">
+              <h4>Storm Damage Siding Replacement</h4>
+              <span>Charles County, MD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-bg p-kitchen" style="min-height: 220px;">
+            <div class="portfolio-caption">
+              <h4>Custom Kitchen Remodel</h4>
+              <span>Prince George's County, MD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-bg p-deck" style="min-height: 220px;">
+            <div class="portfolio-caption">
+              <h4>Deck &amp; Outdoor Living Space</h4>
+              <span>Waldorf, MD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-bg p-storm" style="min-height: 220px;">
+            <div class="portfolio-caption">
+              <h4>Full Roof Replacement</h4>
+              <span>St. Mary's County, MD</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="portfolio-cta-row">
+        <a href="https://www.facebook.com/carmaconstructiongroup/" target="_blank" rel="noopener" class="btn btn-gold">See More Projects on Facebook →</a>
+        <p>Real work. Real homes. Real Maryland families.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section id="why-us" class="section-pad">
+    <div class="container">
+      <div class="why-header">
+        <span class="section-label">Why Carma</span>
+        <h2 class="section-title">What Makes Us Different<br />Is How We Work</h2>
+        <p>Anyone can say they're a quality contractor. Here's what we actually do differently.</p>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="why-card">
+          <div class="why-num">17</div>
+          <h3>Years in Southern Maryland</h3>
+          <p>We've survived recessions, storms, and every kind of construction challenge this state throws. That longevity isn't luck — it's reputation. Contractors who cut corners don't last 17 years on referrals.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">A+</div>
+          <h3>BBB Accredited Since 2023</h3>
+          <p>BBB accreditation isn't automatic. It requires a thorough evaluation of business practices, complaint history, and transparency. We earned it — and we maintain it.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">2</div>
+          <h3>Maryland Offices</h3>
+          <p>Waldorf and Clinton offices mean we're genuinely local to the areas we serve — not commuting two hours to your job site. Faster response. Better accountability.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">📞</div>
+          <h3>Weekly Project Manager Check-Ins</h3>
+          <p>Every active project gets a dedicated project manager who checks in with you weekly. You'll always know the status, the schedule, and what's coming next. No chasing us down.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">🛡️</div>
+          <h3>Insurance Claim Experts</h3>
+          <p>Storm damage claims are complex and insurance companies know how to minimize payouts. We know how to document, advocate, and make sure you get what you're owed. We've done it hundreds of times.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">💼</div>
+          <h3>Commercial-Scale Capable</h3>
+          <p>Our 2024 $1M condo restoration proves we aren't limited to single-family homes. HOAs, multi-unit buildings, commercial properties — we have the team and licensing to handle it.</p>
+        </div>
+
+      </div>
+
+      <div class="why-guarantee">
+        <div class="why-guarantee-icon">✅</div>
+        <div>
+          <h3>"The First Time" Guarantee</h3>
+          <p>
+            Our team is <strong>trained to complete every job correctly, the first time.</strong> That's not marketing language — it's how we train, how we hire, and how we evaluate every project before we call it done. We don't consider a job finished until it meets our standard. And our standard is high, because Helen's name is on the door.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews" class="section-pad">
+    <div class="container">
+      <div class="reviews-header">
+        <div class="bbb-badge">
+          <div class="bbb-logo">BBB</div>
+          <div class="bbb-info">
+            <strong>A+ Rated — Better Business Bureau</strong>
+            <span>Accredited since June 22, 2023 · 5/5 Stars</span>
+          </div>
+        </div>
+        <span class="section-label">What Clients Say</span>
+        <h2 class="section-title">Trusted by Maryland<br />Homeowners &amp; Communities</h2>
+        <p>From single-family homes to million-dollar commercial projects — here's what clients say when the work is done.</p>
+      </div>
+
+      <div class="reviews-grid">
+
+        <!-- Featured BBB Review -->
+        <div class="review-card featured-review">
+          <div class="review-quote-mark">"</div>
+          <span class="million-badge">⭐ $1,000,000 Project — BBB Review</span>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "This company just recently did a $1,000,000 job on a condo building that I'm affiliated with and they did an excellent job! Very hands on with communicating with residents making sure that everyone knew what was going on and they got the job done very fast at a high quality level based on the weather they were working with. I would highly recommend them and we will certainly do business with them in the future."
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">F</div>
+            <div>
+              <div class="review-name">Forrest B.</div>
+              <div class="review-platform">BBB Verified Review — August 15, 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "After the hail storm last spring we didn't know where to start. Carma handled everything — inspected the roof, met with our insurance adjuster, and had the whole job done in under two weeks. We didn't have to fight anyone."
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">D</div>
+            <div>
+              <div class="review-name">Diane M.</div>
+              <div class="review-platform">Charles County Homeowner</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="review-card">
+          <div class="review-quote-mark">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "We had our kitchen completely redone and they were phenomenal. Weekly updates, no surprises on cost, and the work was exactly what we envisioned. Helen and her crew genuinely care about how it comes out."
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">R</div>
+            <div>
+              <div class="review-name">Robert & Tanya K.</div>
+              <div class="review-platform">Prince George's County Homeowner</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICE AREA ===== -->
+  <section id="service-area" class="section-pad">
+    <div class="container">
+      <div class="area-grid">
+
+        <div class="area-content">
+          <span class="section-label">Where We Work</span>
+          <h2 class="section-title--light">All of Maryland.<br />Southern MD Is Home.</h2>
+          <p>
+            With offices in both Waldorf and Clinton, we cover the full stretch of Southern Maryland — and beyond. If you're in our service area and you have a project, we want to hear about it.
+          </p>
+
+          <div class="counties-list">
+            <div class="county-item">
+              <div class="county-dot"></div>
+              <span>Charles County <em style="color:var(--gold); font-style:normal; font-size:0.75rem;">(Home Base)</em></span>
+            </div>
+            <div class="county-item">
+              <div class="county-dot"></div>
+              <span>Prince George's County</span>
+            </div>
+            <div class="county-item">
+              <div class="county-dot"></div>
+              <span>St. Mary's County</span>
+            </div>
+            <div class="county-item">
+              <div class="county-dot"></div>
+              <span>Calvert County</span>
+            </div>
+            <div class="county-item">
+              <div class="county-dot"></div>
+              <span>Anne Arundel County</span>
+            </div>
+            <div class="county-item">
+              <div class="county-dot"></div>
+              <span>All of Maryland</span>
+            </div>
+          </div>
+
+          <div class="offices-block">
+            <div class="offices-title">📍 Our Two Offices</div>
+            <div class="office-row">
+              <div class="office">
+                <div class="office-name">🏢 Waldorf (HQ)</div>
+                <div class="office-addr">52 Industrial Park Dr, Suite 11<br />Waldorf, MD 20602</div>
+              </div>
+              <div class="office-divider"></div>
+              <div class="office">
+                <div class="office-name">🏢 Clinton</div>
+                <div class="office-addr">7808 Delano Rd<br />Clinton, MD 20735</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.75rem; color: rgba(255,255,255,0.65); font-size: 0.85rem;">
+            📅 Mon–Fri: 9AM–5PM &nbsp;|&nbsp; Sat–Sun: By Appointment<br />
+            ⚡ Emergency storm response available outside business hours
+          </div>
+        </div>
+
+        <div class="area-map-block">
+          <div class="area-map">
+            <div class="map-pin-grid">
+              <div class="map-pin">
+                <div class="map-pin-county">Charles County</div>
+                <div class="map-pin-sub">Waldorf · La Plata · White Plains</div>
+              </div>
+              <div class="map-pin">
+                <div class="map-pin-county">Prince George's</div>
+                <div class="map-pin-sub">Clinton · Camp Springs · Laurel</div>
+              </div>
+              <div class="map-pin">
+                <div class="map-pin-county">St. Mary's County</div>
+                <div class="map-pin-sub">Lexington Park · Leonardtown</div>
+              </div>
+              <div class="map-pin">
+                <div class="map-pin-county">Calvert County</div>
+                <div class="map-pin-sub">Prince Frederick · Dunkirk</div>
+              </div>
+            </div>
+            <div class="map-note">🗺️ Serving All of Southern Maryland Since 2008</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <span class="section-label">Get In Touch</span>
+          <h2>Let's Talk<br />About Your Project</h2>
+          <p>
+            Whether it's storm damage from last night's storm or a kitchen renovation you've been planning for years — the conversation starts here. No pressure, no sales pitch. Just real answers from real people.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon-wrap">📞</div>
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-value"><a href="tel:+13018612607">(301) 861-2607</a></div>
+                <div class="contact-item-sub">Mon–Fri 9AM–5PM · Storm emergencies: anytime</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">✉️</div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value"><a href="mailto:info@carmaconstruction.com">info@carmaconstruction.com</a></div>
+                <div class="contact-item-sub">We respond within 1 business day</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">🏢</div>
+              <div>
+                <div class="contact-item-label">Waldorf Office (HQ)</div>
+                <div class="contact-item-value">52 Industrial Park Dr, Suite 11<br />Waldorf, MD 20602</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">📍</div>
+              <div>
+                <div class="contact-item-label">Clinton Office</div>
+                <div class="contact-item-value">7808 Delano Rd<br />Clinton, MD 20735</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.facebook.com/carmaconstructiongroup/" target="_blank" rel="noopener" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/carmaconstructiongroup/" target="_blank" rel="noopener" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form" id="contact-form-wrap">
+          <h3 class="form-title">Request a Free Estimate</h3>
+          <p class="form-sub">Tell us about your project and we'll get back to you within 1 business day.</p>
+
+          <form id="estimate-form" action="mailto:info@carmaconstruction.com" method="post" enctype="text/plain" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name *</label>
+                <input type="text" id="fname" name="first_name" placeholder="Your first name" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" name="last_name" placeholder="Your last name" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(301) 555-0000" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="storm">Storm Damage / Insurance Claim</option>
+                <option value="roofing">Roofing</option>
+                <option value="siding">Siding</option>
+                <option value="gutters">Gutters</option>
+                <option value="windows">Windows & Doors</option>
+                <option value="deck">Decks & Outdoor Living</option>
+                <option value="kitchen">Custom Kitchen</option>
+                <option value="bath">Bathroom Remodel</option>
+                <option value="basement">Basement Finishing</option>
+                <option value="addition">Home Addition</option>
+                <option value="flooring">Flooring</option>
+                <option value="painting">Painting</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell Us About Your Project</label>
+              <textarea id="message" name="message" placeholder="What happened? What do you need? What's your timeline? Any detail helps us prepare for your call."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-green form-submit">Send My Request →</button>
+            <p class="form-disclaimer">We'll respond within 1 business day. For urgent storm damage, call <a href="tel:+13018612607" style="color:var(--green-dark); font-weight:600;">(301) 861-2607</a> directly.</p>
+          </form>
+
+          <!-- Success State -->
+          <div id="form-success" style="display:none; text-align:center; padding: 3rem 2rem;">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;">✅</div>
+            <h3 style="font-family:'Playfair Display',serif; color:var(--green-dark); font-size:1.6rem; margin-bottom:0.75rem;">Request Sent!</h3>
+            <p style="color:var(--text-mid); font-size:1rem; line-height:1.7; margin-bottom:1.5rem;">
+              Thanks for reaching out. We'll review your project details and get back to you within 1 business day. For urgent storm damage, call us directly.
+            </p>
+            <a href="tel:+13018612607" class="btn btn-gold" style="margin-bottom:0.75rem;">📞 (301) 861-2607</a>
+            <p style="font-size:0.8rem; color:var(--text-light); margin-top:1rem;">
+              <a href="#" id="form-reset-link" style="color:var(--green-dark); text-decoration:underline;">Submit another request</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="footer-logo-name">Carma Construction Group</div>
+          <span class="footer-logo-tag">LLC · Family-Owned · Est. May 2008</span>
+          <p>Maryland's premier storm damage restoration and remodeling contractor. Serving Southern Maryland homeowners and communities since 2008. Helen and Nicholas Grant, owners.</p>
+          <div class="footer-trust">
+            <span class="footer-badge">BBB A+</span>
+            <span class="footer-badge">MHIC #151784</span>
+            <span class="footer-badge">Licensed & Insured</span>
+            <span class="footer-badge">17 Years Strong</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Storm Damage & Claims</a></li>
+            <li><a href="#services">Roofing</a></li>
+            <li><a href="#services">Siding</a></li>
+            <li><a href="#services">Gutters</a></li>
+            <li><a href="#services">Windows & Doors</a></li>
+            <li><a href="#services">Kitchens & Baths</a></li>
+            <li><a href="#services">Decks & Outdoor Living</a></li>
+            <li><a href="#services">Basement Finishing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#about">About the Grants</a></li>
+            <li><a href="#portfolio">Our Work</a></li>
+            <li><a href="#why-us">Why Carma</a></li>
+            <li><a href="#reviews">Client Reviews</a></li>
+            <li><a href="#service-area">Service Area</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+13018612607">(301) 861-2607</a></li>
+            <li><a href="mailto:info@carmaconstruction.com">info@carmaconstruction.com</a></li>
+            <li>52 Industrial Park Dr, Ste 11<br />Waldorf, MD 20602</li>
+            <li>7808 Delano Rd<br />Clinton, MD 20735</li>
+            <li>Mon–Fri: 9AM–5PM</li>
+          </ul>
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem;">
+            <a href="https://www.facebook.com/carmaconstructiongroup/" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.6); transition: color 0.3s;" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/carmaconstructiongroup/" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.6); transition: color 0.3s;" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2025 Carma Construction Group, LLC. All rights reserved. · MHIC License #151784</div>
+        <div class="site-credit">Site by <a href="https://buildblockagency.com" target="_blank" rel="noopener">Build Block Agency</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileClose = document.getElementById('mobile-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    mobileClose.addEventListener('click', closeMobileNav);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMobileNav));
+
+    // Scroll to top
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Form submit — show success state
+    const estimateForm = document.getElementById('estimate-form');
+    const formSuccess = document.getElementById('form-success');
+    const formResetLink = document.getElementById('form-reset-link');
+
+    if (estimateForm) {
+      estimateForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Validate required fields
+        const required = estimateForm.querySelectorAll('[required]');
+        let valid = true;
+        required.forEach(field => {
+          if (!field.value.trim()) {
+            field.style.borderColor = '#c0392b';
+            field.focus();
+            valid = false;
+          } else {
+            field.style.borderColor = '';
+          }
+        });
+        if (!valid) return;
+        // Show success state
+        estimateForm.style.display = 'none';
+        if (formSuccess) formSuccess.style.display = 'block';
+      });
+    }
+
+    if (formResetLink) {
+      formResetLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (estimateForm) {
+          estimateForm.reset();
+          estimateForm.style.display = 'block';
+        }
+        if (formSuccess) formSuccess.style.display = 'none';
+      });
+    }
+
+    // Subtle entrance animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const animatables = document.querySelectorAll(
+      '.service-card, .why-card, .review-card, .portfolio-item, .founder-card, .county-item'
+    );
+    animatables.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
